@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - CareerConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: #f8f9fa;
+            color: #667eea;
+        }
+
+        .sidebar-nav a.active {
+            background: #f0f4ff;
+            color: #667eea;
+            border-left-color: #667eea;
+        }
+
+        .sidebar-nav .icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .logout-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.users {
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-card.jobs {
+            border-left: 5px solid #48bb78;
+        }
+
+        .stat-card.applications {
+            border-left: 5px solid #ed8936;
+        }
+
+        .stat-card.interviews {
+            border-left: 5px solid #9f7aea;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card.users .stat-icon {
+            background: #e6f3ff;
+            color: #667eea;
+        }
+
+        .stat-card.jobs .stat-icon {
+            background: #e6fffa;
+            color: #48bb78;
+        }
+
+        .stat-card.applications .stat-icon {
+            background: #fff5e6;
+            color: #ed8936;
+        }
+
+        .stat-card.interviews .stat-icon {
+            background: #f3e6ff;
+            color: #9f7aea;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .view-all-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .view-all-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status.pending { background: #fff3cd; color: #856404; }
+        .status.active { background: #d1ecf1; color: #0c5460; }
+        .status.scheduled { background: #d4edda; color: #155724; }
+        .status.student { background: #e2e8f0; color: #4a5568; }
+        .status.company { background: #e6fffa; color: #38a169; }
+        .status.admin { background: #fed7d7; color: #c53030; }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            padding: 2rem;
+            color: #dc3545;
+            background: #f8d7da;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+
+        .btn-primary { background: #667eea; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-success { background: #28a745; color: white; }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">⚙️</div>
+                <span>CareerConnect</span>
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="#" class="active" onclick="showAdminSection('dashboard')">
+                            <span class="icon">📊</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showAdminSection('users')">
+                            <span class="icon">👥</span>
+                            Users
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showAdminSection('jobs')">
+                            <span class="icon">💼</span>
+                            Jobs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showAdminSection('applications')">
+                            <span class="icon">📝</span>
+                            Applications
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showAdminSection('interviews')">
+                            <span class="icon">🎤</span>
+                            Interviews
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showAdminSection('announcements')">
+                            <span class="icon">📢</span>
+                            Announcements
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showAdminSection('eligibility')">
+                            <span class="icon">✅</span>
+                            Eligibility Checker
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-top">
+                    <div class="welcome-section">
+                        <h1>Admin Dashboard</h1>
+                        <p>System Management / Overview</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="user-profile">
+                            <div class="user-avatar">A</div>
+                            <div class="user-info">
+                                <h3 id="userName">Admin User</h3>
+                                <p>Administrator</p>
+                            </div>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="stats-grid" id="dashboardSection">
+                <div class="stat-card users">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+
+                <div class="stat-card jobs">
+                    <div class="stat-icon">💼</div>
+                    <div class="stat-number" id="totalJobs">0</div>
+                    <div class="stat-label">Total Jobs</div>
+                </div>
+
+                <div class="stat-card applications">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-number" id="totalApplications">0</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+
+                <div class="stat-card interviews">
+                    <div class="stat-icon">🎤</div>
+                    <div class="stat-number" id="totalInterviews">0</div>
+                    <div class="stat-label">Total Interviews</div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div class="content-section" id="usersSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">All Users</h2>
+                    <button class="view-all-btn">Add User</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Jobs Section -->
+            <div class="content-section" id="jobsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">All Jobs</h2>
+                    <button class="view-all-btn">Post New Job</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Company</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading jobs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Applications Section -->
+            <div class="content-section" id="applicationsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">All Applications</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Job</th>
+                                <th>Status</th>
+                                <th>Applied At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading applications...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Interviews Section -->
+            <div class="content-section" id="interviewsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">All Interviews</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Application</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="interviewsTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading interviews...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Announcements Section -->
+            <div class="content-section" id="announcementsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Announcements</h2>
+                    <button class="view-all-btn" onclick="showAddAnnouncementModal()">Add Announcement</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Content</th>
+                                <th>Target Audience</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="announcementsTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading announcements...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Eligibility Checker Section -->
+            <div class="content-section" id="eligibilitySection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Eligibility Checker</h2>
+                </div>
+                <div class="form-group">
+                    <label for="jobSelect">Select Job:</label>
+                    <select id="jobSelect">
+                        <option value="">Loading jobs...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="studentSelect">Select Student:</label>
+                    <select id="studentSelect">
+                        <option value="">Loading students...</option>
+                    </select>
+                </div>
+                <button class="view-all-btn" onclick="checkEligibility()">Check Eligibility</button>
+                <div id="eligibilityResult" style="margin-top: 1rem;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let token = localStorage.getItem('token');
+        let user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (!token || user.user_type !== 'admin') {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('userName').textContent = user.name || 'Admin';
+
+        // Mobile menu toggle functionality
+        const menuToggle = document.createElement('button');
+        menuToggle.className = 'menu-toggle';
+        menuToggle.innerHTML = '☰';
+        menuToggle.addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+
+        // Add menu toggle to header if on mobile
+        function checkMobile() {
+            if (window.innerWidth <= 1024) {
+                document.querySelector('.header').prepend(menuToggle);
+            } else {
+                if (document.querySelector('.menu-toggle')) {
+                    document.querySelector('.menu-toggle').remove();
+                }
+            }
+        }
+
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+
+            if (window.innerWidth <= 1024 &&
+                !sidebar.contains(event.target) &&
+                !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        async function fetchData(endpoint, tableBodyId, renderRow) {
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.status === 403) {
+                    alert('Access denied. Redirecting to login.');
+                    logout();
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const tbody = document.getElementById(tableBodyId);
+                tbody.innerHTML = '';
+
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = renderRow(item);
+                    tbody.appendChild(row);
+                });
+
+                updateStats();
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                document.getElementById(tableBodyId).innerHTML = '<tr><td colspan="100%" class="error">Error loading data. Please try again.</td></tr>';
+            }
+        }
+
+        function renderUserRow(user) {
+            return `
+                <td>${user.id}</td>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td><span class="status ${user.user_type}">${user.user_type}</span></td>
+                <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                <td>
+                    <button class="btn btn-primary" onclick="editUser(${user.id})">Edit</button>
+                    <button class="btn btn-danger" onclick="deleteUser(${user.id})">Delete</button>
+                </td>
+            `;
+        }
+
+        function renderJobRow(job) {
+            return `
+                <td>${job.id}</td>
+                <td>${job.title}</td>
+                <td>${job.company ? job.company.name : 'N/A'}</td>
+                <td>${job.location}</td>
+                <td><span class="status ${job.status}">${job.status}</span></td>
+                <td>${new Date(job.created_at).toLocaleDateString()}</td>
+            `;
+        }
+
+        function renderApplicationRow(app) {
+            return `
+                <td>${app.id}</td>
+                <td>${app.student ? app.student.name : 'N/A'}</td>
+                <td>${app.job ? app.job.title : 'N/A'}</td>
+                <td><span class="status ${app.status}">${app.status}</span></td>
+                <td>${new Date(app.applied_at).toLocaleDateString()}</td>
+            `;
+        }
+
+        function renderInterviewRow(interview) {
+            return `
+                <td>${interview.id}</td>
+                <td>${interview.application ? `App #${interview.application.id}` : 'N/A'}</td>
+                <td>${new Date(interview.scheduled_date).toLocaleString()}</td>
+                <td>${interview.interview_type}</td>
+                <td><span class="status ${interview.status}">${interview.status}</span></td>
+                <td>${new Date(interview.created_at).toLocaleDateString()}</td>
+            `;
+        }
+
+        function renderAnnouncementRow(announcement) {
+            return `
+                <td>${announcement.id}</td>
+                <td>${announcement.title}</td>
+                <td>${announcement.content.substring(0, 50)}...</td>
+                <td>${announcement.target_audience}</td>
+                <td>${new Date(announcement.created_at).toLocaleDateString()}</td>
+                <td>
+                    <button class="btn btn-primary" onclick="editAnnouncement(${announcement.id})">Edit</button>
+                    <button class="btn btn-danger" onclick="deleteAnnouncement(${announcement.id})">Delete</button>
+                </td>
+            `;
+        }
+
+        function showAdminSection(section) {
+            // Hide all sections
+            const sections = ['dashboardSection', 'usersSection', 'jobsSection', 'applicationsSection', 'interviewsSection', 'announcementsSection', 'eligibilitySection'];
+            sections.forEach(sec => {
+                const element = document.getElementById(sec);
+                if (element) element.style.display = 'none';
+            });
+
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show selected section
+            const targetSection = document.getElementById(section + (section === 'dashboard' ? 'Section' : 'Section'));
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // Load data for the section
+            switch (section) {
+                case 'dashboard':
+                    loadDashboardStats();
+                    break;
+                case 'users':
+                    fetchData('/admin/users', 'usersTableBody', renderUserRow);
+                    break;
+                case 'jobs':
+                    fetchData('/admin/jobs', 'jobsTableBody', renderJobRow);
+                    break;
+                case 'applications':
+                    fetchData('/admin/applications', 'applicationsTableBody', renderApplicationRow);
+                    break;
+                case 'interviews':
+                    fetchData('/admin/interviews', 'interviewsTableBody', renderInterviewRow);
+                    break;
+                case 'announcements':
+                    fetchData('/admin/announcements', 'announcementsTableBody', renderAnnouncementRow);
+                    break;
+                case 'eligibility':
+                    loadEligibilityData();
+                    break;
+            }
+        }
+
+        async function loadDashboardStats() {
+            try {
+                // Fetch users count
+                const usersResponse = await fetch(`${API_BASE}/admin/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const users = await usersResponse.json();
+                document.getElementById('totalUsers').textContent = users.length;
+
+                // Fetch jobs count
+                const jobsResponse = await fetch(`${API_BASE}/admin/jobs`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const jobs = await jobsResponse.json();
+                document.getElementById('totalJobs').textContent = jobs.length;
+
+                // Fetch applications count
+                const appsResponse = await fetch(`${API_BASE}/admin/applications`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const apps = await appsResponse.json();
+                document.getElementById('totalApplications').textContent = apps.length;
+
+                // Fetch interviews count
+                const interviewsResponse = await fetch(`${API_BASE}/admin/interviews`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const interviews = await interviewsResponse.json();
+                document.getElementById('totalInterviews').textContent = interviews.length;
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+            }
+        }
+
+        function updateStats() {
+            // Update stats when data is loaded in sections
+            loadDashboardStats();
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // User management functions
+        async function editUser(userId) {
+            // Placeholder for edit user functionality
+            alert(`Edit user ${userId} - Feature to be implemented`);
+        }
+
+        async function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                try {
+                    const response = await fetch(`${API_BASE}/admin/users/${userId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        alert('User deleted successfully');
+                        showAdminSection('users');
+                    } else {
+                        alert('Failed to delete user');
+                    }
+                } catch (error) {
+                    console.error('Error deleting user:', error);
+                    alert('Error deleting user');
+                }
+            }
+        }
+
+        // Announcement management functions
+        function showAddAnnouncementModal() {
+            // Placeholder for add announcement modal
+            alert('Add Announcement - Feature to be implemented');
+        }
+
+        async function editAnnouncement(announcementId) {
+            // Placeholder for edit announcement functionality
+            alert(`Edit announcement ${announcementId} - Feature to be implemented`);
+        }
+
+        async function deleteAnnouncement(announcementId) {
+            if (confirm('Are you sure you want to delete this announcement?')) {
+                try {
+                    const response = await fetch(`${API_BASE}/admin/announcements/${announcementId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        alert('Announcement deleted successfully');
+                        showAdminSection('announcements');
+                    } else {
+                        alert('Failed to delete announcement');
+                    }
+                } catch (error) {
+                    console.error('Error deleting announcement:', error);
+                    alert('Error deleting announcement');
+                }
+            }
+        }
+
+        // Eligibility checker functions
+        async function loadEligibilityData() {
+            try {
+                // Load jobs
+                const jobsResponse = await fetch(`${API_BASE}/admin/jobs`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const jobs = await jobsResponse.json();
+                const jobSelect = document.getElementById('jobSelect');
+                jobSelect.innerHTML = '<option value="">Select a job</option>';
+                jobs.forEach(job => {
+                    jobSelect.innerHTML += `<option value="${job.id}">${job.title} - ${job.company ? job.company.name : 'N/A'}</option>`;
+                });
+
+                // Load students
+                const studentsResponse = await fetch(`${API_BASE}/admin/users?type=student`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const students = await studentsResponse.json();
+                const studentSelect = document.getElementById('studentSelect');
+                studentSelect.innerHTML = '<option value="">Select a student</option>';
+                students.forEach(student => {
+                    studentSelect.innerHTML += `<option value="${student.id}">${student.name} (${student.email})</option>`;
+                });
+            } catch (error) {
+                console.error('Error loading eligibility data:', error);
+                document.getElementById('eligibilityResult').innerHTML = '<div class="error">Error loading data</div>';
+            }
+        }
+
+        async function checkEligibility() {
+            const jobId = document.getElementById('jobSelect').value;
+            const studentId = document.getElementById('studentSelect').value;
+            const resultDiv = document.getElementById('eligibilityResult');
+
+            if (!jobId || !studentId) {
+                resultDiv.innerHTML = '<div class="error">Please select both job and student</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/eligibility/${jobId}/${studentId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div style="padding: 1rem; border-radius: 10px; background: ${result.eligible ? '#d4edda' : '#f8d7da'}; color: ${result.eligible ? '#155724' : '#721c24'};">
+                            <h3>${result.eligible ? 'Eligible' : 'Not Eligible'}</h3>
+                            <p>${result.message}</p>
+                            ${result.details ? `<p><strong>Details:</strong> ${result.details}</p>` : ''}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">Error: ${result.message}</div>`;
+                }
+            } catch (error) {
+                console.error('Error checking eligibility:', error);
+                resultDiv.innerHTML = '<div class="error">Error checking eligibility</div>';
+            }
+        }
+
+        // Initialize admin portal
+        document.addEventListener('DOMContentLoaded', () => {
+            showAdminSection('dashboard');
+        });
+    </script>
+</body>
+</html>

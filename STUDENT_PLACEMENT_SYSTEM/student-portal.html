@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - CareerConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: #f8f9fa;
+            color: #667eea;
+        }
+
+        .sidebar-nav a.active {
+            background: #f0f4ff;
+            color: #667eea;
+            border-left-color: #667eea;
+        }
+
+        .sidebar-nav .icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .notification-btn:hover {
+            color: #667eea;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .logout-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.applications {
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-card.interviews {
+            border-left: 5px solid #48bb78;
+        }
+
+        .stat-card.offers {
+            border-left: 5px solid #ed8936;
+        }
+
+        .stat-card.views {
+            border-left: 5px solid #9f7aea;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card.applications .stat-icon {
+            background: #e6f3ff;
+            color: #667eea;
+        }
+
+        .stat-card.interviews .stat-icon {
+            background: #e6fffa;
+            color: #48bb78;
+        }
+
+        .stat-card.offers .stat-icon {
+            background: #fff5e6;
+            color: #ed8936;
+        }
+
+        .stat-card.views .stat-icon {
+            background: #f3e6ff;
+            color: #9f7aea;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .view-all-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .view-all-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Applications Table */
+        .applications-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .applications-table th {
+            text-align: left;
+            padding: 1rem;
+            color: #666;
+            font-weight: 500;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .applications-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .company-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .company-microsoft {
+            background: #f25022;
+        }
+
+        .company-google {
+            background: #4285f4;
+        }
+
+        .company-amazon {
+            background: #ff9900;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-reviewing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-interview {
+            background: #e6f3ff;
+            color: #004085;
+        }
+
+        .status-selected {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .action-btn {
+            background: none;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Interview Card */
+        .interview-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .interview-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .interview-company {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .interview-position {
+            color: #666;
+        }
+
+        .interview-details {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .interview-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .interview-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interview-details {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .interview-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">🎓</div>
+                <span>CareerConnect</span>
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="#" class="active">
+                            <span class="icon">📊</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showStudentSection('jobs')">
+                            <span class="icon">💼</span>
+                            Browse Jobs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showStudentSection('applications')">
+                            <span class="icon">📝</span>
+                            My Applications
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showStudentSection('interviews')">
+                            <span class="icon">🎤</span>
+                            Interviews
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showStudentSection('profile')">
+                            <span class="icon">👤</span>
+                            Profile
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showStudentSection('resume')">
+                            <span class="icon">📄</span>
+                            Resume Builder
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-top">
+                    <div class="welcome-section">
+                        <h1>Welcome Back, John!</h1>
+                        <p>Dashboard / Overview</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="notification-btn" id="notificationBtn" aria-label="Notifications">
+                            🔔
+                            <span class="notification-badge" id="notificationBadge" style="display:none;">0</span>
+                        </button>
+                        <div id="notificationDropdown" style="display:none; position:absolute; right:2rem; top:3.5rem; background:white; border:1px solid #ccc; border-radius:8px; width:300px; max-height:400px; overflow-y:auto; box-shadow:0 2px 10px rgba(0,0,0,0.1); z-index:200;">
+                            <ul id="notificationList" style="list-style:none; padding:0; margin:0;">
+                                <li style="padding:1rem; border-bottom:1px solid #eee; color:#666;">Loading notifications...</li>
+                            </ul>
+                        </div>
+                        <div class="user-profile">
+                            <div class="user-avatar">JS</div>
+                            <div class="user-info">
+                                <h3>John Smith</h3>
+                                <p>Computer Science Student</p>
+                            </div>
+                        </div>
+                        <button class="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card applications">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Applications Submitted</div>
+                </div>
+
+                <div class="stat-card interviews">
+                    <div class="stat-icon">🎤</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Upcoming Interviews</div>
+                </div>
+
+                <div class="stat-card offers">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Job Offers</div>
+                </div>
+
+                <div class="stat-card views">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Profile Views</div>
+                </div>
+            </div>
+
+            <!-- Resume Upload Section -->
+            <div class="content-section" id="resume-section">
+                <div class="section-header">
+                    <h2 class="section-title">Resume Upload</h2>
+                </div>
+                <form id="resumeUploadForm">
+                    <input type="file" id="resumeFile" name="resume" accept=".pdf,.doc,.docx" />
+                    <button type="submit" class="btn-primary">Upload Resume</button>
+                </form>
+                <div id="currentResume" style="margin-top: 1rem; font-size: 0.9rem; color: #333;"></div>
+            </div>
+
+            <!-- Recent Applications -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Applications</h2>
+                    <button class="view-all-btn">View All</button>
+                </div>
+
+                <div class="applications-cards">
+                    <div class="application-card" style="border: 2px solid #f687b3; border-radius: 15px; padding: 1rem; margin-bottom: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <div style="width: 40px; height: 40px; background: #667eea; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">JS</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 1.1rem;">John Smith</div>
+                                <div style="color: #666;">Computer Science • 8.5 CGPA</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.3rem;">Java</span>
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.3rem;">Python</span>
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.3rem;">React</span>
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem;">SQL</span>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button style="background: #48bb78; color: white; border: none; border-radius: 15px; padding: 0.4rem 1rem; cursor: pointer;">Accept</button>
+                            <button style="background: #f56565; color: white; border: none; border-radius: 15px; padding: 0.4rem 1rem; cursor: pointer;">Reject</button>
+                            <button style="background: #667eea; color: white; border: none; border-radius: 15px; padding: 0.4rem 1rem; cursor: pointer;">View Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="application-card" style="background: #f7fafc; border-radius: 15px; padding: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                            <div style="width: 40px; height: 40px; background: #667eea; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">SL</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 1.1rem;">Sarah Lee</div>
+                                <div style="color: #666;">Information Technology • 8.2 CGPA</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.3rem;">JavaScript</span>
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.3rem;">Node.js</span>
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.3rem;">MongoDB</span>
+                            <span style="background: #e2e8f0; color: #4a5568; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem;">AWS</span>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button style="background: #48bb78; color: white; border: none; border-radius: 15px; padding: 0.4rem 1rem; cursor: pointer;">Accept</button>
+                            <button style="background: #f56565; color: white; border: none; border-radius: 15px; padding: 0.4rem 1rem; cursor: pointer;">Reject</button>
+                            <button style="background: #667eea; color: white; border: none; border-radius: 15px; padding: 0.4rem 1rem; cursor: pointer;">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle functionality
+        const menuToggle = document.createElement('button');
+        menuToggle.className = 'menu-toggle';
+        menuToggle.innerHTML = '☰';
+        menuToggle.addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+
+        // Add menu toggle to header if on mobile
+        function checkMobile() {
+            if (window.innerWidth <= 1024) {
+                document.querySelector('.header').prepend(menuToggle);
+            } else {
+                if (document.querySelector('.menu-toggle')) {
+                    document.querySelector('.menu-toggle').remove();
+                }
+            }
+        }
+
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+
+            if (window.innerWidth <= 1024 &&
+                !sidebar.contains(event.target) &&
+                !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+
+            // Close notification dropdown if clicked outside
+            if (notificationDropdown && notificationBtn &&
+                !notificationDropdown.contains(event.target) &&
+                !notificationBtn.contains(event.target)) {
+                notificationDropdown.style.display = 'none';
+            }
+        });
+
+        // Notification functionality
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationBadge = document.getElementById('notificationBadge');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        const notificationList = document.getElementById('notificationList');
+
+        async function fetchNotifications() {
+            try {
+                const response = await fetch('/api/notifications', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch notifications');
+                const notifications = await response.json();
+
+                // Update badge count
+                const unreadCount = notifications.filter(n => !n.is_read).length;
+                if (unreadCount > 0) {
+                    notificationBadge.style.display = 'flex';
+                    notificationBadge.textContent = unreadCount;
+                } else {
+                    notificationBadge.style.display = 'none';
+                }
+
+                // Populate notification list
+                if (notifications.length === 0) {
+                    notificationList.innerHTML = '<li style="padding:1rem; color:#666;">No notifications</li>';
+                } else {
+                    notificationList.innerHTML = '';
+                    notifications.forEach(n => {
+                        const li = document.createElement('li');
+                        li.style.padding = '0.75rem 1rem';
+                        li.style.borderBottom = '1px solid #eee';
+                        li.style.cursor = 'pointer';
+                        li.style.backgroundColor = n.is_read ? 'white' : '#e6f3ff';
+                        li.textContent = n.message;
+                        li.addEventListener('click', () => markAsRead(n.id, li));
+                        notificationList.appendChild(li);
+                    });
+                }
+            } catch (error) {
+                notificationList.innerHTML = '<li style="padding:1rem; color:red;">Error loading notifications</li>';
+            }
+        }
+
+        async function markAsRead(notificationId, listItem) {
+            try {
+                const response = await fetch(`/api/notifications/${notificationId}/read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to mark notification as read');
+                listItem.style.backgroundColor = 'white';
+                // Refresh notifications to update badge count
+                fetchNotifications();
+            } catch (error) {
+                alert('Error marking notification as read');
+            }
+        }
+
+        notificationBtn.addEventListener('click', () => {
+            if (notificationDropdown.style.display === 'none' || notificationDropdown.style.display === '') {
+                notificationDropdown.style.display = 'block';
+                fetchNotifications();
+            } else {
+                notificationDropdown.style.display = 'none';
+            }
+        });
+
+        // Initial fetch of notifications on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchNotifications();
+            loadResume();
+            initializeStudentPortal();
+        });
+
+        // Student portal section elements
+        const sections = {
+            dashboard: document.querySelector('.stats-grid'),
+            jobs: null,
+            applications: document.querySelector('.content-section:nth-of-type(2)'),
+            profile: null,
+            resume: document.querySelector('.content-section:nth-of-type(1)')
+        };
+
+        // Create jobs section dynamically
+        function createJobsSection() {
+            const jobsSection = document.createElement('div');
+            jobsSection.className = 'content-section';
+            jobsSection.style.display = 'none';
+            jobsSection.innerHTML = `
+        <div class="section-header">
+            <h2 class="section-title">Active Job Postings</h2>
+            <button class="view-all-btn" id="viewAllJobsBtn">View All</button>
+        </div>
+        <div class="search-form" style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="searchTitle" placeholder="Search by title..." style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; min-width: 150px;">
+            <input type="text" id="searchLocation" placeholder="Location..." style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; min-width: 120px;">
+            <select id="searchJobType" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;">
+                <option value="">All Types</option>
+                <option value="full-time">Full-time</option>
+                <option value="part-time">Part-time</option>
+                <option value="internship">Internship</option>
+                <option value="fresher">Fresher</option>
+                <option value="walk-in">Walk-in</option>
+            </select>
+            <input type="text" id="searchSalary" placeholder="Salary range..." style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; min-width: 120px;">
+            <input type="text" id="searchCollege" placeholder="College..." style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; min-width: 120px;">
+            <button onclick="loadActiveJobs()" style="padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Search</button>
+            <button onclick="clearSearch()" style="padding: 0.5rem 1rem; background: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">Clear</button>
+        </div>
+        <table class="applications-table" id="jobsTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllJobs"></th>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Location</th>
+                            <th>Posted Date</th>
+                            <th>Eligible Colleges</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="7" style="text-align:center;">Loading jobs...</td></tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button id="applySelectedBtn" class="btn-primary" style="display:none;">Apply to Selected Jobs</button>
+                </div>
+            `;
+            document.querySelector('.main-content').appendChild(jobsSection);
+            sections.jobs = jobsSection;
+        }
+
+        // Create profile section dynamically
+        function createProfileSection() {
+            const profileSection = document.createElement('div');
+            profileSection.className = 'content-section';
+            profileSection.style.display = 'none';
+            profileSection.innerHTML = `
+                <div class="section-header">
+                    <h2 class="section-title">Profile</h2>
+                </div>
+                <div class="profile-tabs" style="display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 2rem;">
+                    <button class="tab-btn active" onclick="switchProfileTab('applied-jobs')" style="background: none; border: none; padding: 1rem 2rem; cursor: pointer; font-size: 1rem; border-bottom: 3px solid #667eea;">Applied Jobs</button>
+                    <button class="tab-btn" onclick="switchProfileTab('scheduled-interviews')" style="background: none; border: none; padding: 1rem 2rem; cursor: pointer; font-size: 1rem; border-bottom: 3px solid transparent;">Scheduled Interviews</button>
+                    <button class="tab-btn" onclick="switchProfileTab('personal-details')" style="background: none; border: none; padding: 1rem 2rem; cursor: pointer; font-size: 1rem; border-bottom: 3px solid transparent;">Personal Details</button>
+                    <button class="tab-btn" onclick="switchProfileTab('resume-update')" style="background: none; border: none; padding: 1rem 2rem; cursor: pointer; font-size: 1rem; border-bottom: 3px solid transparent;">Resume Update</button>
+                </div>
+                <div id="applied-jobs-tab" class="tab-content" style="display: block;">
+                    <h3>Applied Jobs</h3>
+                    <table class="applications-table" id="profileApplicationsTable">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Position</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="5" style="text-align:center;">Loading applications...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="scheduled-interviews-tab" class="tab-content" style="display: none;">
+                    <h3>Scheduled Interviews</h3>
+                    <div id="profileInterviewsContainer">
+                        <!-- Dynamic interview cards will be inserted here -->
+                    </div>
+                </div>
+                <div id="personal-details-tab" class="tab-content" style="display: none;">
+                    <h3>Personal Details</h3>
+                    <div id="personalDetailsContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div><strong>Full Name:</strong> <span id="personalFullName">-</span></div>
+                        <div><strong>Email:</strong> <span id="personalEmail">-</span></div>
+                        <div><strong>Phone:</strong> <span id="personalPhone">-</span></div>
+                        <div><strong>College:</strong> <span id="personalCollege">-</span></div>
+                        <div><strong>Branch:</strong> <span id="personalBranch">-</span></div>
+                        <div><strong>CGPA:</strong> <span id="personalCgpa">-</span></div>
+                        <div><strong>Skills:</strong> <span id="personalSkills">-</span></div>
+                        <div><strong>Education:</strong> <span id="personalEducation">-</span></div>
+                        <div><strong>Experience:</strong> <span id="personalExperience">-</span></div>
+                        <div><strong>Projects:</strong> <span id="personalProjects">-</span></div>
+                    </div>
+                </div>
+                <div id="resume-update-tab" class="tab-content" style="display: none;">
+                    <h3>Resume Update</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <h4>Upload Resume File</h4>
+                        <form id="profileResumeUploadForm">
+                            <input type="file" id="profileResumeFile" name="resume" accept=".pdf,.doc,.docx" />
+                            <button type="submit" class="btn-primary">Upload Resume</button>
+                        </form>
+                        <div id="profileCurrentResume" style="margin-top: 1rem; font-size: 0.9rem; color: #333;"></div>
+                    </div>
+                    <div>
+                        <h4>Update Resume Details</h4>
+                        <form id="resumeDetailsForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div>
+                                <label for="fullName">Full Name:</label>
+                                <input type="text" id="fullName" name="fullName" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" />
+                            </div>
+                            <div>
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" />
+                            </div>
+                            <div>
+                                <label for="phone">Phone:</label>
+                                <input type="tel" id="phone" name="phone" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" />
+                            </div>
+                            <div>
+                                <label for="skills">Skills (comma separated):</label>
+                                <textarea id="skills" name="skills" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                            </div>
+                            <div>
+                                <label for="education">Education:</label>
+                                <textarea id="education" name="education" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" placeholder="e.g., B.Tech in Computer Science, XYZ University, 2020-2024"></textarea>
+                            </div>
+                            <div>
+                                <label for="experience">Experience:</label>
+                                <textarea id="experience" name="experience" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" placeholder="e.g., Intern at ABC Corp, June 2023 - Aug 2023"></textarea>
+                            </div>
+                            <div>
+                                <label for="projects">Projects:</label>
+                                <textarea id="projects" name="projects" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" placeholder="e.g., Project Title: Description"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Update Resume Details</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.querySelector('.main-content').appendChild(profileSection);
+            sections.profile = profileSection;
+        }
+
+        // Initialize student portal
+        function initializeStudentPortal() {
+            createJobsSection();
+            createProfileSection();
+            showStudentSection('dashboard');
+        }
+
+        // Show student section
+        function showStudentSection(section) {
+            // Hide all sections
+            Object.values(sections).forEach(sec => {
+                if (sec) sec.style.display = 'none';
+            });
+
+            // Show selected section
+            if (sections[section]) {
+                sections[section].style.display = 'block';
+            }
+
+            // Load data for the section
+            switch (section) {
+                case 'dashboard':
+                    // Dashboard data is static for now
+                    break;
+                case 'jobs':
+                    loadActiveJobs();
+                    break;
+                case 'applications':
+                    loadRecentApplications();
+                    break;
+                case 'interviews':
+                    // Interviews data is static for now
+                    break;
+                case 'profile':
+                    // Load profile data if needed
+                    break;
+                case 'resume':
+                    // Resume upload handled separately
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // Load active jobs from backend
+        async function loadActiveJobs() {
+            const jobsTableBody = document.querySelector('#jobsTable tbody');
+            jobsTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading jobs...</td></tr>';
+            try {
+                let url = '/api/jobs';
+                const params = new URLSearchParams();
+                if (document.getElementById('searchTitle').value) params.append('title', document.getElementById('searchTitle').value);
+                if (document.getElementById('searchLocation').value) params.append('location', document.getElementById('searchLocation').value);
+                if (document.getElementById('searchJobType').value) params.append('job_type', document.getElementById('searchJobType').value);
+                if (document.getElementById('searchSalary').value) params.append('salary_range', document.getElementById('searchSalary').value);
+                if (document.getElementById('searchCollege').value) params.append('college', document.getElementById('searchCollege').value);
+                if (params.toString()) url += '?' + params.toString();
+
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch active jobs');
+                const jobs = await response.json();
+                if (jobs.length === 0) {
+                    jobsTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No active jobs found.</td></tr>';
+                    return;
+                }
+                jobsTableBody.innerHTML = '';
+                jobs.forEach(job => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${job.company.name}</td>
+                        <td>${job.title}</td>
+                        <td>${job.location}</td>
+                        <td>${new Date(job.created_at).toLocaleDateString()}</td>
+                        <td>${job.eligible_colleges || 'All Colleges'}</td>
+                        <td><button class="action-btn" onclick="viewJobDetails(${job.id})">View Details</button></td>
+                    `;
+                    jobsTableBody.appendChild(tr);
+                });
+            } catch (error) {
+                jobsTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">${error.message}</td></tr>`;
+            }
+        }
+
+        // Clear search filters
+        function clearSearch() {
+            document.getElementById('searchTitle').value = '';
+            document.getElementById('searchLocation').value = '';
+            document.getElementById('searchJobType').value = '';
+            document.getElementById('searchSalary').value = '';
+            loadActiveJobs();
+        }
+
+        // Load recent applications from backend
+        async function loadRecentApplications() {
+            const applicationsTableBody = document.querySelector('.applications-table tbody');
+            applicationsTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading applications...</td></tr>';
+            try {
+                const response = await fetch('/api/applications/recent', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch recent applications');
+                const applications = await response.json();
+                if (applications.length === 0) {
+                    applicationsTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No recent applications found.</td></tr>';
+                    return;
+                }
+                applicationsTableBody.innerHTML = '';
+                applications.forEach(app => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>
+                            <div class="company-info">
+                                <div class="company-avatar">${app.company_initials}</div>
+                                <div>
+                                    <div class="company-name">${app.company_name}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${app.position}</td>
+                        <td>${app.applied_date}</td>
+                        <td><span class="status-badge">${app.status}</span></td>
+                        <td><button class="action-btn" onclick="viewApplicationDetails(${app.id})">View Details</button></td>
+                    `;
+                    applicationsTableBody.appendChild(tr);
+                });
+            } catch (error) {
+                applicationsTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">${error.message}</td></tr>`;
+            }
+        }
+
+        // Placeholder functions for viewing details
+        function viewJobDetails(jobId) {
+            alert('View details for job ID: ' + jobId);
+        }
+
+        function viewApplicationDetails(applicationId) {
+            alert('View details for application ID: ' + applicationId);
+        }
+
+        // Resume upload functionality
+        const resumeUploadForm = document.getElementById('resumeUploadForm');
+        const resumeFileInput = document.getElementById('resumeFile');
+        const currentResumeDiv = document.getElementById('currentResume');
+
+        async function loadResume() {
+            try {
+                const response = await fetch('/api/profile', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch profile');
+                const profile = await response.json();
+                if (profile.resume_filename) {
+                    const resumeUrl = `/uploads/resumes/${profile.resume_filename}`;
+                    currentResumeDiv.innerHTML = `Current Resume: <a href="${resumeUrl}" target="_blank">${profile.resume_filename}</a>`;
+                } else {
+                    currentResumeDiv.textContent = 'No resume uploaded yet.';
+                }
+            } catch (error) {
+                currentResumeDiv.textContent = 'Error loading resume info.';
+            }
+        }
+
+        resumeUploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const file = resumeFileInput.files[0];
+            if (!file) {
+                alert('Please select a resume file to upload.');
+                return;
+            }
+            const formData = new FormData();
+            formData.append('resume', file);
+
+            try {
+                const response = await fetch('/api/profile/resume', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    },
+                    body: formData
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    alert('Upload failed: ' + errorData.message);
+                    return;
+                }
+                const data = await response.json();
+                alert('Resume uploaded successfully.');
+                loadResume();
+                resumeFileInput.value = '';
+            } catch (error) {
+                alert('Error uploading resume.');
+            }
+        });
+
+        // Resume details update functionality
+        const resumeDetailsForm = document.getElementById('resumeDetailsForm');
+
+        async function loadResumeDetails() {
+            try {
+                const response = await fetch('/api/profile', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch profile');
+                const profile = await response.json();
+                document.getElementById('fullName').value = profile.full_name || '';
+                document.getElementById('email').value = profile.email || '';
+                document.getElementById('phone').value = profile.phone || '';
+                document.getElementById('skills').value = profile.skills ? profile.skills.join(', ') : '';
+                document.getElementById('education').value = profile.education || '';
+                document.getElementById('experience').value = profile.experience || '';
+                document.getElementById('projects').value = profile.projects || '';
+            } catch (error) {
+                console.error('Error loading resume details:', error);
+            }
+        }
+
+        resumeDetailsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = {
+                full_name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                skills: document.getElementById('skills').value.split(',').map(s => s.trim()),
+                education: document.getElementById('education').value,
+                experience: document.getElementById('experience').value,
+                projects: document.getElementById('projects').value
+            };
+
+            try {
+                const response = await fetch('/api/profile/details', {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token'),
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    alert('Update failed: ' + errorData.message);
+                    return;
+                }
+                const data = await response.json();
+                alert('Resume details updated successfully.');
+            } catch (error) {
+                alert('Error updating resume details.');
+            }
+        });
+
+        // Load interviews dynamically from backend
+        async function loadInterviews() {
+            const container = document.getElementById('interviewsContainer');
+            container.innerHTML = '<p>Loading interviews...</p>';
+            try {
+                const response = await fetch('/api/interviews', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch interviews');
+                const interviews = await response.json();
+                if (interviews.length === 0) {
+                    container.innerHTML = '<p>No upcoming interviews found.</p>';
+                    return;
+                }
+                container.innerHTML = '';
+                interviews.forEach(interview => {
+                    const scheduledDate = new Date(interview.scheduled_date);
+                    const dateStr = scheduledDate.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                    const timeStr = scheduledDate.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                    const interviewType = interview.interview_type.charAt(0).toUpperCase() + interview.interview_type.slice(1);
+                    const interviewerName = interview.interviewer_name || 'N/A';
+                    const notes = interview.notes || '';
+                    const round = interview.round || 1;
+                    const companyName = interview.application.job.company_name || 'Company';
+                    const position = interview.application.job.title || 'Position';
+
+                    const card = document.createElement('div');
+                    card.className = 'interview-card';
+
+                    card.innerHTML = `
+                        <div class="interview-header">
+                            <div class="company-avatar">${companyName.charAt(0)}</div>
+                            <div>
+                                <div class="interview-company">${companyName}</div>
+                                <div class="interview-position">${position}</div>
+                            </div>
+                        </div>
+                        <div class="interview-details">
+                            <div class="interview-detail"><span>📅</span> ${dateStr}</div>
+                            <div class="interview-detail"><span>🕐</span> ${timeStr}</div>
+                            <div class="interview-detail"><span>💻</span> ${interviewType}</div>
+                            <div class="interview-detail"><strong>Round:</strong> ${round}</div>
+                            <div class="interview-detail"><strong>Interviewer:</strong> ${interviewerName}</div>
+                            <div class="interview-detail"><strong>Notes:</strong> ${notes}</div>
+                        </div>
+                        <div class="interview-actions">
+                            <button class="btn-primary">Join Interview</button>
+                            <button class="btn-secondary">Reschedule</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                container.innerHTML = `<p style="color:red;">${error.message}</p>`;
+            }
+        }
+
+
+
+        // Switch profile tabs
+        function switchProfileTab(tab) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.borderBottom = '3px solid transparent';
+            });
+            // Show selected tab
+            document.getElementById(tab + '-tab').style.display = 'block';
+            // Add active class to selected button
+            event.target.classList.add('active');
+            event.target.style.borderBottom = '3px solid #667eea';
+
+            // Load data for the tab
+            if (tab === 'applied-jobs') {
+                loadProfileApplications();
+            } else if (tab === 'scheduled-interviews') {
+                loadProfileInterviews();
+            } else if (tab === 'resume-update') {
+                loadResumeDetails();
+            }
+        }
+
+        // Load profile applications
+        async function loadProfileApplications() {
+            const tableBody = document.querySelector('#profileApplicationsTable tbody');
+            tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Loading applications...</td></tr>';
+            try {
+                const response = await fetch('/api/applications', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch applications');
+                const applications = await response.json();
+                if (applications.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No applications found.</td></tr>';
+                    return;
+                }
+                tableBody.innerHTML = '';
+                applications.forEach(app => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${app.job.company.name}</td>
+                        <td>${app.job.title}</td>
+                        <td>${new Date(app.applied_at).toLocaleDateString()}</td>
+                        <td><span class="status-badge">${app.status}</span></td>
+                        <td><button class="action-btn" onclick="viewApplicationDetails(${app.id})">View Details</button></td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            } catch (error) {
+                tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">${error.message}</td></tr>`;
+            }
+        }
+
+        // Load profile interviews
+        async function loadProfileInterviews() {
+            const container = document.getElementById('profileInterviewsContainer');
+            container.innerHTML = '<p>Loading interviews...</p>';
+            try {
+                const response = await fetch('/api/interviews', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch interviews');
+                const interviews = await response.json();
+                if (interviews.length === 0) {
+                    container.innerHTML = '<p>No scheduled interviews found.</p>';
+                    return;
+                }
+                container.innerHTML = '';
+                interviews.forEach(interview => {
+                    const scheduledDate = new Date(interview.scheduled_date);
+                    const dateStr = scheduledDate.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                    const timeStr = scheduledDate.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                    const interviewType = interview.interview_type.charAt(0).toUpperCase() + interview.interview_type.slice(1);
+                    const interviewerName = interview.interviewer_name || 'N/A';
+                    const notes = interview.notes || '';
+                    const round = interview.round || 1;
+                    const companyName = interview.application.job.company_name || 'Company';
+                    const position = interview.application.job.title || 'Position';
+
+                    const card = document.createElement('div');
+                    card.className = 'interview-card';
+
+                    card.innerHTML = `
+                        <div class="interview-header">
+                            <div class="company-avatar">${companyName.charAt(0)}</div>
+                            <div>
+                                <div class="interview-company">${companyName}</div>
+                                <div class="interview-position">${position}</div>
+                            </div>
+                        </div>
+                        <div class="interview-details">
+                            <div class="interview-detail"><span>📅</span> ${dateStr}</div>
+                            <div class="interview-detail"><span>🕐</span> ${timeStr}</div>
+                            <div class="interview-detail"><span>💻</span> ${interviewType}</div>
+                            <div class="interview-detail"><strong>Round:</strong> ${round}</div>
+                            <div class="interview-detail"><strong>Interviewer:</strong> ${interviewerName}</div>
+                            <div class="interview-detail"><strong>Notes:</strong> ${notes}</div>
+                        </div>
+                        <div class="interview-actions">
+                            <button class="btn-primary">Join Interview</button>
+                            <button class="btn-secondary">Reschedule</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                container.innerHTML = `<p style="color:red;">${error.message}</p>`;
+            }
+        }
+
+        // Modify initializeStudentPortal to load interviews dynamically
+        const originalInitialize = initializeStudentPortal;
+        initializeStudentPortal = function() {
+            originalInitialize();
+            loadInterviews();
+            initializeBulkApply();
+        };
+
+        // Bulk apply functionality
+        function initializeBulkApply() {
+            const selectAllCheckbox = document.getElementById('selectAllJobs');
+            const applySelectedBtn = document.getElementById('applySelectedBtn');
+
+            // Select all checkbox event
+            selectAllCheckbox.addEventListener('change', function() {
+                const jobCheckboxes = document.querySelectorAll('.job-checkbox');
+                jobCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+                updateApplyButtonVisibility();
+            });
+
+            // Apply selected button event
+            applySelectedBtn.addEventListener('click', applyToSelectedJobs);
+        }
+
+        // Update apply button visibility
+        function updateApplyButtonVisibility() {
+            const selectedCheckboxes = document.querySelectorAll('.job-checkbox:checked');
+            const applySelectedBtn = document.getElementById('applySelectedBtn');
+            if (selectedCheckboxes.length > 0) {
+                applySelectedBtn.style.display = 'inline-block';
+            } else {
+                applySelectedBtn.style.display = 'none';
+            }
+        }
+
+        // Apply to selected jobs
+        async function applyToSelectedJobs() {
+            const selectedCheckboxes = document.querySelectorAll('.job-checkbox:checked');
+            if (selectedCheckboxes.length === 0) {
+                alert('Please select at least one job to apply.');
+                return;
+            }
+
+            const jobIds = Array.from(selectedCheckboxes).map(checkbox => parseInt(checkbox.dataset.jobId));
+
+            try {
+                const response = await fetch('/api/applications/bulk', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token'),
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ job_ids: jobIds })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    alert('Bulk apply failed: ' + errorData.message);
+                    return;
+                }
+
+                const data = await response.json();
+                alert(`Successfully applied to ${data.applied_count} job(s).`);
+                // Refresh the jobs list
+                loadActiveJobs();
+                // Hide the apply button
+                document.getElementById('applySelectedBtn').style.display = 'none';
+            } catch (error) {
+                alert('Error applying to selected jobs.');
+            }
+        }
+
+        // Update loadActiveJobs to include checkboxes and event listeners
+        const originalLoadActiveJobs = loadActiveJobs;
+        loadActiveJobs = async function() {
+            const jobsTableBody = document.querySelector('#jobsTable tbody');
+            jobsTableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Loading jobs...</td></tr>';
+            try {
+                let url = '/api/jobs';
+                const params = new URLSearchParams();
+                if (document.getElementById('searchTitle').value) params.append('title', document.getElementById('searchTitle').value);
+                if (document.getElementById('searchLocation').value) params.append('location', document.getElementById('searchLocation').value);
+                if (document.getElementById('searchJobType').value) params.append('job_type', document.getElementById('searchJobType').value);
+                if (document.getElementById('searchSalary').value) params.append('salary_range', document.getElementById('searchSalary').value);
+                if (document.getElementById('searchCollege').value) params.append('college', document.getElementById('searchCollege').value);
+                if (params.toString()) url += '?' + params.toString();
+
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('access_token')
+                    }
+                });
+                if (!response.ok) throw new Error('Failed to fetch active jobs');
+                const jobs = await response.json();
+                if (jobs.length === 0) {
+                    jobsTableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No active jobs found.</td></tr>';
+                    return;
+                }
+                jobsTableBody.innerHTML = '';
+                jobs.forEach(job => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><input type="checkbox" class="job-checkbox" data-job-id="${job.id}"></td>
+                        <td>${job.company.name}</td>
+                        <td>${job.title}</td>
+                        <td>${job.location}</td>
+                        <td>${new Date(job.created_at).toLocaleDateString()}</td>
+                        <td>${job.eligible_colleges || 'All Colleges'}</td>
+                        <td><button class="action-btn" onclick="viewJobDetails(${job.id})">View Details</button></td>
+                    `;
+                    jobsTableBody.appendChild(tr);
+                });
+
+                // Add event listeners to individual checkboxes
+                document.querySelectorAll('.job-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        updateSelectAllCheckbox();
+                        updateApplyButtonVisibility();
+                    });
+                });
+
+                // Reset select all checkbox
+                document.getElementById('selectAllJobs').checked = false;
+            } catch (error) {
+                jobsTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">${error.message}</td></tr>`;
+            }
+        };
+
+        // Update select all checkbox state
+        function updateSelectAllCheckbox() {
+            const selectAllCheckbox = document.getElementById('selectAllJobs');
+            const jobCheckboxes = document.querySelectorAll('.job-checkbox');
+            const checkedBoxes = document.querySelectorAll('.job-checkbox:checked');
+            selectAllCheckbox.checked = jobCheckboxes.length > 0 && checkedBoxes.length === jobCheckboxes.length;
+            selectAllCheckbox.indeterminate = checkedBoxes.length > 0 && checkedBoxes.length < jobCheckboxes.length;
+        }
+    </script>
+</body>
+</html>

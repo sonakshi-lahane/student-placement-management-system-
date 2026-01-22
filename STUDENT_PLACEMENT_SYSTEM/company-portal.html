@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Portal - CareerConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b9d;
+        }
+
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: #f8f9fa;
+            color: #ff6b9d;
+        }
+
+        .sidebar-nav a.active {
+            background: #fff0f5;
+            color: #ff6b9d;
+            border-left-color: #ff6b9d;
+        }
+
+        .sidebar-nav .icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .notification-btn:hover {
+            color: #ff6b9d;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .company-avatar {
+            background: #ff6b9d;
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .logout-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #e55a8a;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.posted {
+            border-left: 5px solid #ff6b9d;
+        }
+
+        .stat-card.applications {
+            border-left: 5px solid #48bb78;
+        }
+
+        .stat-card.interviews {
+            border-left: 5px solid #ed8936;
+        }
+
+        .stat-card.hires {
+            border-left: 5px solid #9f7aea;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card.posted .stat-icon {
+            background: #ffe6f0;
+            color: #ff6b9d;
+        }
+
+        .stat-card.applications .stat-icon {
+            background: #e6fffa;
+            color: #48bb78;
+        }
+
+        .stat-card.interviews .stat-icon {
+            background: #fff5e6;
+            color: #ed8936;
+        }
+
+        .stat-card.hires .stat-icon {
+            background: #f3e6ff;
+            color: #9f7aea;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .view-all-btn, .post-job-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .view-all-btn:hover, .post-job-btn:hover {
+            background: #e55a8a;
+        }
+
+        /* Job Postings Table */
+        .jobs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .jobs-table th {
+            text-align: left;
+            padding: 1rem;
+            color: #666;
+            font-weight: 500;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .jobs-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .job-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-draft {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-closed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-btn {
+            background: none;
+            border: 2px solid #ff6b9d;
+            color: #ff6b9d;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 0.5rem;
+        }
+
+        .action-btn:hover {
+            background: #ff6b9d;
+            color: white;
+        }
+
+        /* Student Applications */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .student-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .student-card:hover {
+            border-color: #ff6b9d;
+            transform: translateY(-2px);
+        }
+
+        .student-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .student-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .student-info h4 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .student-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .student-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tag {
+            background: #e1e5e9;
+            color: #666;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-accept {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-accept:hover {
+            background: #38a169;
+        }
+
+        .btn-reject {
+            background: #f56565;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-reject:hover {
+            background: #e53e3e;
+        }
+
+        .btn-view {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: #5a67d8;
+        }
+
+        /* Interview Scheduling */
+        .interview-scheduling {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .schedule-form {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .schedule-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        .schedule-btn:hover {
+            background: #e55a8a;
+        }
+
+        .upcoming-interviews {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .interview-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .interview-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .interview-item p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .interview-scheduling {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .student-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">🏢</div>
+                <span>CareerConnect</span>
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="#" class="active">
+                            <span class="icon">📊</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="icon">📝</span>
+                            Post Jobs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="icon">👥</span>
+                            Browse Students
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="icon">📋</span>
+                            Applications
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="icon">🎤</span>
+                            Interviews
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="icon">👤</span>
+                            Company Profile
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-top">
+                    <div class="welcome-section">
+                        <h1>Welcome Back, TechCorp!</h1>
+                        <p>Dashboard / Overview</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="notification-btn" id="notificationBtn" aria-label="Notifications">
+                            🔔
+                            <span class="notification-badge" id="notificationBadge" style="display:none;">0</span>
+                        </button>
+                        <div id="notificationDropdown" style="display:none; position:absolute; right:2rem; top:3.5rem; background:white; border:1px solid #ccc; border-radius:8px; width:300px; max-height:400px; overflow-y:auto; box-shadow:0 2px 10px rgba(0,0,0,0.1); z-index:200;">
+                            <ul id="notificationList" style="list-style:none; padding:0; margin:0;">
+                                <li style="padding:1rem; border-bottom:1px solid #eee; color:#666;">Loading notifications...</li>
+                            </ul>
+                        </div>
+                        <div class="user-profile">
+                            <div class="user-avatar company-avatar">T</div>
+                            <div class="user-info">
+                                <h3>TechCorp Inc.</h3>
+                                <p>Technology Industry</p>
+                            </div>
+                        </div>
+                        <button class="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card posted">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Jobs Posted</div>
+                </div>
+
+                <div class="stat-card applications">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">127</div>
+                    <div class="stat-label">Applications Received</div>
+                </div>
+
+                <div class="stat-card interviews">
+                    <div class="stat-icon">🎤</div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Interviews Scheduled</div>
+                </div>
+
+                <div class="stat-card hires">
+                    <div class="stat-icon">🎉</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Students Hired</div>
+                </div>
+            </div>
+
+            <!-- Job Postings -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Active Job Postings</h2>
+                    <button class="post-job-btn" id="postJobBtn">Post New Job</button>
+                </div>
+
+                <!-- Job Posting Form -->
+                <div id="postJobForm" style="display: none; margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 15px;">
+                    <h3 style="margin-bottom: 1rem; color: #333;">Post a New Job</h3>
+                    <form id="jobPostingForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label for="jobTitle" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Job Title</label>
+                                <input type="text" id="jobTitle" name="title" required style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <div>
+                                <label for="jobLocation" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Location</label>
+                                <input type="text" id="jobLocation" name="location" required style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <div>
+                                <label for="jobType" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Job Type</label>
+                                <select id="jobType" name="job_type" required style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                                    <option value="">Select Type</option>
+                                    <option value="full-time">Full-time</option>
+                                    <option value="part-time">Part-time</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="fresher">Fresher</option>
+                                    <option value="walk-in">Walk-in</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="salaryRange" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Salary Range</label>
+                                <input type="text" id="salaryRange" name="salary_range" placeholder="e.g., 5-10 LPA" style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <label for="jobDescription" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Job Description</label>
+                            <textarea id="jobDescription" name="description" rows="4" required style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;"></textarea>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <label for="jobRequirements" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Requirements</label>
+                            <textarea id="jobRequirements" name="requirements" rows="3" style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;"></textarea>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <label for="eligibleColleges" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Eligible Colleges (optional)</label>
+                            <input type="text" id="eligibleColleges" name="eligible_colleges" placeholder="e.g., IIT Delhi, NIT Trichy" style="width: 100%; padding: 0.8rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                        </div>
+                        <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="post-job-btn" style="flex: 1;">Post Job</button>
+                            <button type="button" id="cancelPostBtn" style="background: #6c757d; color: white; border: none; padding: 0.8rem 2rem; border-radius: 25px; font-size: 1rem; cursor: pointer;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="jobs-table">
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Applications</th>
+                            <th>Status</th>
+                            <th>Posted Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Software Engineer</strong>
+                                <div style="color: #666; font-size: 0.9rem;">Full-time • Bangalore</div>
+                            </td>
+                            <td>23</td>
+                            <td><span class="job-status status-active">Active</span></td>
+                            <td>2024-01-15</td>
+                            <td>
+                                <button class="action-btn">View</button>
+                                <button class="action-btn">Edit</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Frontend Developer</strong>
+                                <div style="color: #666; font-size: 0.9rem;">Full-time • Mumbai</div>
+                            </td>
+                            <td>18</td>
+                            <td><span class="job-status status-active">Active</span></td>
+                            <td>2024-01-10</td>
+                            <td>
+                                <button class="action-btn">View</button>
+                                <button class="action-btn">Edit</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Data Scientist</strong>
+                                <div style="color: #666; font-size: 0.9rem;">Full-time • Delhi</div>
+                            </td>
+                            <td>31</td>
+                            <td><span class="job-status status-draft">Draft</span></td>
+                            <td>2024-01-08</td>
+                            <td>
+                                <button class="action-btn">View</button>
+                                <button class="action-btn">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Student Applications & Interview Scheduling -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Applications</h2>
+                    <button class="view-all-btn">View All</button>
+                </div>
+
+                <div class="interview-scheduling">
+                    <!-- Student Applications -->
+                    <div>
+                        <div class="applications-grid">
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <div class="student-avatar">JS</div>
+                                    <div class="student-info">
+                                        <h4>John Smith</h4>
+                                        <p>Computer Science • 8.5 CGPA</p>
+                                    </div>
+                                </div>
+                                <div class="student-skills">
+                                    <span class="skill-tag">Java</span>
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">SQL</span>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="btn-accept">Accept</button>
+                                    <button class="btn-reject">Reject</button>
+                                    <button class="btn-view">View Profile</button>
+                                </div>
+                            </div>
+
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <div class="student-avatar">SL</div>
+                                    <div class="student-info">
+                                        <h4>Sarah Lee</h4>
+                                        <p>Information Technology • 8.2 CGPA</p>
+                                    </div>
+                                </div>
+                                <div class="student-skills">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">MongoDB</span>
+                                    <span class="skill-tag">AWS</span>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="btn-accept">Accept</button>
+                                    <button class="btn-reject">Reject</button>
+                                    <button class="btn-view">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interview Scheduling -->
+                    <div class="upcoming-interviews">
+                        <h3 style="margin-bottom: 1rem; color: #333;">Schedule Interview</h3>
+                        <form class="schedule-form">
+                            <div class="form-group">
+                                <label for="student-select">Select Student</label>
+                                <select id="student-select" name="student">
+                                    <option value="">Choose a student...</option>
+                                    <option value="john">John Smith</option>
+                                    <option value="sarah">Sarah Lee</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interview-date">Interview Date</label>
+                                <input type="date" id="interview-date" name="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interview-time">Interview Time</label>
+                                <input type="time" id="interview-time" name="time" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interview-type">Interview Type</label>
+                                <select id="interview-type" name="type" required>
+                                    <option value="">Select type...</option>
+                                    <option value="online">Online</option>
+                                    <option value="offline">In-Person</option>
+                                    <option value="phone">Phone Call</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interviewer">Interviewer Name</label>
+                                <input type="text" id="interviewer" name="interviewer" placeholder="Enter interviewer name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Additional Notes</label>
+                                <textarea id="notes" name="notes" rows="3" placeholder="Any additional notes..."></textarea>
+                            </div>
+
+                            <button type="submit" class="schedule-btn">Schedule Interview</button>
+                        </form>
+
+                        <div style="margin-top: 2rem;">
+                            <h4 style="margin-bottom: 1rem; color: #333;">Upcoming Interviews</h4>
+                            <div class="interview-item">
+                                <h4>John Smith - Software Engineer</h4>
+                                <p><strong>Date:</strong> Jan 25, 2024</p>
+                                <p><strong>Time:</strong> 2:00 PM</p>
+                                <p><strong>Type:</strong> Online</p>
+                            </div>
+                            <div class="interview-item">
+                                <h4>Sarah Lee - Frontend Developer</h4>
+                                <p><strong>Date:</strong> Jan 28, 2024</p>
+                                <p><strong>Time:</strong> 10:00 AM</p>
+                                <p><strong>Type:</strong> In-Person</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle functionality
+        const menuToggle = document.createElement('button');
+        menuToggle.className = 'menu-toggle';
+        menuToggle.innerHTML = '☰';
+        menuToggle.addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+
+        // Add menu toggle to header if on mobile
+        function checkMobile() {
+            if (window.innerWidth <= 1024) {
+                document.querySelector('.header').prepend(menuToggle);
+            } else {
+                if (document.querySelector('.menu-toggle')) {
+                    document.querySelector('.menu-toggle').remove();
+                }
+            }
+        }
+
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+
+            if (window.innerWidth <= 1024 &&
+                !sidebar.contains(event.target) &&
+                !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+
+            // Close notification dropdown if clicked outside
+            if (notificationDropdown && notificationBtn &&
+                !notificationDropdown.contains(event.target) &&
+                !notificationBtn.contains(event.target)) {
+                notificationDropdown.style.display = 'none';
+            }
+        });
+
+        // Form submission handlers
+        document.querySelector('.schedule-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Interview scheduled successfully!');
+        });
+
+        // Action button handlers
+        document.querySelectorAll('.btn-accept').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Student application accepted!');
+            });
+        });
+
+        document.querySelectorAll('.btn-reject').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Student application rejected!');
+            });
+        });
+
+        document.querySelectorAll('.btn-view').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Opening student profile...');
+            });
+        });
+
+        // Job posting form functionality
+        const postJobBtn = document.getElementById('postJobBtn');
+        const postJobForm = document.getElementById('postJobForm');
+        const cancelPostBtn = document.getElementById('cancelPostBtn');
+        const jobPostingForm = document.getElementById('jobPostingForm');
+
+        postJobBtn.addEventListener('click', function() {
+            postJobForm.style.display = postJobForm.style.display === 'none' ? 'block' : 'none';
+        });
+
+        cancelPostBtn.addEventListener('click', function() {
+            postJobForm.style.display = 'none';
+            jobPostingForm.reset();
+        });
+
+        jobPostingForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(jobPostingForm);
+            const jobData = {
+                title: formData.get('title'),
+                description: formData.get('description'),
+                location: formData.get('location'),
+                job_type: formData.get('job_type'),
+                salary_range: formData.get('salary_range'),
+                requirements: formData.get('requirements'),
+                eligible_colleges: formData.get('eligible_colleges')
+            };
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/jobs', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(jobData)
+                });
+
+                if (response.ok) {
+                    alert('Job posted successfully!');
+                    postJobForm.style.display = 'none';
+                    jobPostingForm.reset();
+                    // Optionally refresh the job listings
+                    location.reload();
+                } else {
+                    const error = await response.json();
+                    alert('Error posting job: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error posting job. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "email": "admin@example.com",
+        "password": "$2b$12$KGb/HNrQnq0v1a/vS8E0m.k2WM0jg/I08emFnlUu3Gxs8CQi5BdjW",
+        "user_type": "admin",
+        "name": "Admin User",
+        "university": null,
+        "cgpa": null,
+        "skills": null,
+        "company_name": null,
+        "industry": null,
+        "location": null,
+        "resume_filename": null,
+        "created_at": "2025-10-11T12:58:13.211078"
+    }
+]
